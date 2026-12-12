@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo del Patrimonio Natural y Cultural – Usulután</title>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --primary-light: #2c4d7a;
+      --accent: #0f766e;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #dce3ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navegación superior */
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #cbd5e1;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    nav a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    nav a:hover {
+      background-color: var(--primary-light);
+    }
+
+    /* Hero / Inicio */
+    .hero {
+      background: linear-gradient(135deg, #1b365d 0%, #274c7e 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.25rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s, opacity 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background-color: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+    }
+
+    section {
+      margin-bottom: 3.25rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      color: var(--primary);
+    }
+
+    /* Tarjetas de contexto del municipio */
+    .context-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .info-card h3 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Navegación / Clasificación de fichas */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .index-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .index-links a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Ficha Técnica */
+    .ficha-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 2.25rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .ficha-banner {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .ficha-banner h3 {
+      font-size: 1.3rem;
+    }
+
+    .ficha-id {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .ficha-body {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .ficha-media {
+      background: #eef2f6;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ficha-media img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 0.65rem;
+      border: 1px solid var(--border);
+    }
+
+    .img-credit {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .ficha-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ficha-table th,
+    .ficha-table td {
+      padding: 0.95rem 1.35rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    .ficha-table th {
+      width: 28%;
+      background-color: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .ficha-table tr:last-child th,
+    .ficha-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .pill-natural {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .pill-cultural {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    /* Sección Conservación */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .action-item {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .action-item h3 {
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+
+    /* Fuentes y Créditos */
+    .sources-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .sources-box h3 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .sources-list {
+      padding-left: 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sources-list li {
+      margin-bottom: 0.65rem;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    footer {
+      background-color: var(--primary);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+
+    @media (max-width: 680px) {
+      .ficha-table th,
+      .ficha-table td {
+        display: block;
+        width: 100%;
+        padding: 0.65rem 1.1rem;
+      }
+
+      .ficha-table th {
+        border-bottom: none;
+        padding-bottom: 0.2rem;
+      }
+
+      .ficha-table td {
+        padding-top: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        Patrimonio de Usulután
+        <span>Catálogo Digital · El Salvador</span>
+      </div>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#fichas">Fichas Técnicas</a></li>
+          <li><a href="#conservacion">¿Cómo contribuir?</a></li>
+          <li><a href="#fuentes">Fuentes y Créditos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sección 1: Inicio -->
+  <section id="inicio" class="hero">
+    <div class="hero-inner">
+      <span class="badge-top">Municipio de Usulután · Departamento de Usulután</span>
+      <h1>Catálogo del Patrimonio Natural y Cultural de Usulután</h1>
+      <p>
+        Este sitio web tiene como propósito documentar, clasificar y difundir los bienes naturales y culturales más representativos de Usulután, El Salvador, fomentando su valoración educativa y la participación comunitaria para su conservación sostenible.
+      </p>
+      <div class="hero-actions">
+        <a href="#fichas" class="btn btn-light">Explorar Fichas Técnicas</a>
+        <a href="#conservacion" class="btn btn-outline">¿Cómo contribuir a la conservación?</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- Contexto del municipio -->
+    <section aria-labelledby="titulo-contexto">
+      <div class="section-header">
+        <span class="section-tag">Presentación Territorial</span>
+        <h2 id="titulo-contexto">Sobre el Municipio y el Propósito del Catálogo</h2>
+      </div>
+      <div class="context-grid">
+        <div class="info-card">
+          <h3>Contexto Geográfico y Cultural</h3>
+          <p>
+            Usulután, ubicado en la zona oriental de El Salvador, integra ecosistemas costero-marinos de alta relevancia ecológica junto con expresiones festivas e históricas que fortalecen la identidad local de sus habitantes.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Objetivo de la Plataforma</h3>
+          <p>
+            Ofrecer un registro estructurado con criterios técnicos y legales que permita a estudiantes, docentes, instituciones y ciudadanos conocer el estado actual de su patrimonio y las medidas necesarias para protegerlo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 2 y 3: Navegación por tipo y Fichas Técnicas -->
+    <section id="fichas" aria-labelledby="titulo-fichas">
+      <div class="section-header">
+        <span class="section-tag">Inventario y Documentación</span>
+        <h2 id="titulo-fichas">Fichas Técnicas del Patrimonio</h2>
+      </div>
+
+      <!-- Filtro y listado rápido -->
+      <div class="filter-bar">
+        <div class="filter-buttons" role="group" aria-label="Filtrar por tipo de patrimonio">
+          <button class="filter-btn active" onclick="filtrarFichas('todos', this)">Todos (2)</button>
+          <button class="filter-btn" onclick="filtrarFichas('natural', this)">Patrimonio Natural (1)</button>
+          <button class="filter-btn" onclick="filtrarFichas('cultural', this)">Patrimonio Cultural (1)</button>
+        </div>
+        <div class="index-links">
+          <span>Acceso directo:</span>
+          <a href="#ficha-001">PAT-USU-001 (Bahía de Jiquilisco)</a>
+          <a href="#ficha-002">PAT-USU-002 (Carnaval de Usulután)</a>
+        </div>
+      </div>
+
+      <!-- FICHA 1: PATRIMONIO NATURAL -->
+      <article id="ficha-001" class="ficha-card" data-categoria="natural">
+        <div class="ficha-banner">
+          <h3>1. Complejo Bahía de Jiquilisco</h3>
+          <span class="ficha-id">ID: PAT-USU-001</span>
+        </div>
+
+        <div class="ficha-body">
+          <div class="ficha-media">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Manglares_en_la_Bah%C3%ADa_de_Jiquilisco.jpg/1280px-Manglares_en_la_Bah%C3%ADa_de_Jiquilisco.jpg"
+              alt="Ecosistema de manglares y canales en el Complejo Bahía de Jiquilisco, Usulután"
+            />
+            <p class="img-credit">
+              <strong>Crédito y licencia de imagen:</strong> Fotografía de manglares en la Bahía de Jiquilisco vía Wikimedia Commons. Licencia Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0).
+            </p>
+          </div>
+
+          <table class="ficha-table">
+            <tbody>
+              <tr>
+                <th>ID de Registro</th>
+                <td>PAT-USU-001</td>
+              </tr>
+              <tr>
+                <th>Nombre</th>
+                <td><strong>Oficial:</strong> Complejo Bahía de Jiquilisco. <br /><strong>Popular:</strong> Bahía de Jiquilisco / Estero de Jiquilisco.</td>
+              </tr>
+              <tr>
+                <th>Tipo</th>
+                <td><span class="pill pill-natural">Patrimonio Natural</span> (Humedal costero-marino, sistema de manglares y esteros).</td>
+              </tr>
+              <tr>
+                <th>Categoría o figura de protección</th>
+                <td>Sitio Ramsar N.° 1570 (designado el 31 de octubre de 2005, con 63,500 ha), Área Natural Protegida bajo la Ley de Áreas Naturales Protegidas de El Salvador y Reserva de Biosfera Xiriualtique-Jiquilisco (UNESCO).</td>
+              </tr>
+              <tr>
+                <th>Ubicación</th>
+                <td>Zona costera sur del municipio y departamento de Usulután, El Salvador (Coordenadas aproximadas: 13°13'00" N, 88°32'00" O).</td>
+              </tr>
+              <tr>
+                <th>Descripción</th>
+                <td>
+                  Es el ecosistema de manglar y humedal costero-marino más extenso de El Salvador, conformado por canales, islas, bosques salados, playas arenosas y lagunas costeras. Alberga una alta biodiversidad de aves migratorias, peces, moluscos y cuatro especies de tortugas marinas en peligro de extinción, entre ellas la tortuga carey (<em>Eretmochelys imbricata</em>). Constituye además el principal sustento pesquero y artesanal de las comunidades costeras usulutecas.
+                </td>
+              </tr>
+              <tr>
+                <th>Valor patrimonial</th>
+                <td>
+                  <strong>Valor ecológico y científico:</strong> Funciona como barrera natural contra tormentas, sumidero de carbono azul, zona de reproducción pesquera y hábitat crítico de especies amenazadas a nivel mundial.
+                </td>
+              </tr>
+              <tr>
+                <th>Estado de conservación</th>
+                <td>
+                  Vulnerable pero bajo gestión activa. Entre las principales amenazas identificadas destacan la tala ilegal de mangle, la contaminación por desechos sólidos y agroquímicos arrastrados por cuencas altas, y la presión por actividades extractivas no reguladas.
+                </td>
+              </tr>
+              <tr>
+                <th>Tipo de conservación aplicable</th>
+                <td>
+                  <strong>Medidas de manejo ambiental:</strong> Vigilancia de guardarrecursos, restauración ecológica de manglares, control de vedas pesqueras, programas de protección de nidos de tortugas marinas y educación ambiental comunitaria.
+                </td>
+              </tr>
+              <tr>
+                <th>Actores involucrados</th>
+                <td>
+                  Ministerio de Medio Ambiente y Recursos Naturales (MARN), Alcaldía Municipal de Usulután, asociaciones comunales locales (ADESCO), cooperativas pesqueras, guardarrecursos y operadores de ecoturismo comunitario.
+                </td>
+              </tr>
+              <tr>
+                <th>Imagen</th>
+                <td>Incluida en el encabezado de esta ficha (Wikimedia Commons, licencia CC BY-SA 4.0).</td>
+              </tr>
+              <tr>
+                <th>Fuentes (APA)</th>
+                <td>
+                  Ministerio de Medio Ambiente y Recursos Naturales. (2005). <em>Ficha Informativa de los Humedales de Ramsar (FIR): Complejo Bahía de Jiquilisco</em>. Gobierno de El Salvador. https://rsis.ramsar.org/ris/1570
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- FICHA 2: PATRIMONIO CULTURAL -->
+      <article id="ficha-002" class="ficha-card" data-categoria="cultural">
+        <div class="ficha-banner">
+          <h3>2. Carnaval de Usulután</h3>
+          <span class="ficha-id">ID: PAT-USU-002</span>
+        </div>
+
+        <div class="ficha-body">
+          <div class="ficha-media">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Iglesia_Santa_Catalina_de_Alejandr%C3%ADa%2C_Usulut%C3%A1n.jpg/1280px-Iglesia_Santa_Catalina_de_Alejandr%C3%ADa%2C_Usulut%C3%A1n.jpg"
+              alt="Centro urbano e Iglesia Santa Catalina de Alejandría en Usulután, escenario central de las festividades patronales"
+            />
+            <p class="img-credit">
+              <strong>Crédito y licencia de imagen:</strong> Vista del centro histórico de Usulután, escenario principal de sus fiestas patronales y carnaval, vía Wikimedia Commons. Licencia Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0).
+            </p>
+          </div>
+
+          <table class="ficha-table">
+            <tbody>
+              <tr>
+                <th>ID de Registro</th>
+                <td>PAT-USU-002</td>
+              </tr>
+              <tr>
+                <th>Nombre</th>
+                <td><strong>Oficial:</strong> Carnaval de Usulután (en el marco de las Fiestas Patronales en honor a Santa Catalina de Alejandría). <br /><strong>Popular:</strong> El Carnaval Usuluteco.</td>
+              </tr>
+              <tr>
+                <th>Tipo</th>
+                <td><span class="pill pill-cultural">Patrimonio Cultural Inmaterial</span> (Manifestación festiva, musical y tradicional comunitaria).</td>
+              </tr>
+              <tr>
+                <th>Categoría o figura de protección</th>
+                <td>Sin declaratoria legal nacional específica como Bien Cultural protegido; reconocido y gestionado como tradición municipal en el inventario cultural local.</td>
+              </tr>
+              <tr>
+                <th>Ubicación</th>
+                <td>Casco urbano de la ciudad de Usulután, calles principales y alrededores del Parque Raúl Francisco Munguía, municipio de Usulután, El Salvador (13°20'40" N, 88°26'20" O).</td>
+              </tr>
+              <tr>
+                <th>Descripción</th>
+                <td>
+                  Celebración popular nocturna que se realiza anualmente durante el mes de noviembre como cierre de las fiestas patronales en honor a Santa Catalina de Alejandría. Reúne a miles de habitantes y visitantes en las principales avenidas de la ciudad mediante desfiles de carrozas, agrupaciones musicales nacionales, danza folclórica, gastronomía típica y encuentros comunitarios que fortalecen la cohesión social de los barrios y cantones usulutecos.
+                </td>
+              </tr>
+              <tr>
+                <th>Valor patrimonial</th>
+                <td>
+                  <strong>Valor identitario, histórico y social:</strong> Representa una expresión viva de la memoria colectiva, la hospitalidad y el sentido de pertenencia de la población de Usulután transmitida de generación en generación.
+                </td>
+              </tr>
+              <tr>
+                <th>Estado de conservación</th>
+                <td>
+                  Vigente y con amplia participación ciudadana. Sus principales desafíos son la pérdida progresiva de elementos tradicionales frente a formatos comerciales externos, la congestión urbana y la generación de residuos sólidos durante el evento.
+                </td>
+              </tr>
+              <tr>
+                <th>Tipo de conservación aplicable</th>
+                <td>
+                  <strong>Salvaguardia y conservación preventiva:</strong> Registro documental y audiovisual de las expresiones tradicionales, promoción del talento artístico local, educación patrimonial en centros escolares y planes municipales de ordenamiento y limpieza.
+                </td>
+              </tr>
+              <tr>
+                <th>Actores involucrados</th>
+                <td>
+                  Alcaldía Municipal de Usulután, Comité de Festejos Patronales, Ministerio de Cultura (Casa de la Cultura de Usulután), agrupaciones musicales, comerciantes locales y ciudadanía.
+                </td>
+              </tr>
+              <tr>
+                <th>Imagen</th>
+                <td>Incluida en el encabezado de esta ficha (Wikimedia Commons, licencia CC BY-SA 4.0).</td>
+              </tr>
+              <tr>
+                <th>Fuentes (APA)</th>
+                <td>
+                  Ministerio de Cultura de El Salvador. (2022). <em>Sistema de Información Cultural: Manifestaciones festivas y casas de la cultura de Usulután</em>. Gobierno de El Salvador. https://www.cultura.gob.sv
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Sección 4: ¿Cómo contribuir a la conservación? -->
+    <section id="conservacion" aria-labelledby="titulo-conservacion">
+      <div class="section-header">
+        <span class="section-tag">Participación Ciudadana</span>
+        <h2 id="titulo-conservacion">¿Cómo contribuir a la conservación?</h2>
+      </div>
+      <div class="actions-grid">
+        <div class="action-item">
+          <h3>1. Manejo responsable de residuos</h3>
+          <p>
+            Evitar arrojar plásticos o basura en calles, ríos y zonas de manglar; utilizar puntos de recolección autorizados durante eventos masivos como el carnaval y visitas a la zona costera.
+          </p>
+        </div>
+        <div class="action-item">
+          <h3>2. Respeto a las vedas y fauna local</h3>
+          <p>
+            No extraer ni consumir huevos de tortuga marina, respetar las áreas protegidas de manglar en la Bahía de Jiquilisco y apoyar el ecoturismo comunitario certificado.
+          </p>
+        </div>
+        <div class="action-item">
+          <h3>3. Difusión y memoria cultural</h3>
+          <p>
+            Documentar historias, fotografías y testimonios de las festividades locales junto con adultos mayores y compartirlos con respeto en espacios educativos y comunitarios.
+          </p>
+        </div>
+        <div class="action-item">
+          <h3>4. Voluntariado y denuncia ambiental</h3>
+          <p>
+            Sumarse a jornadas locales de reforestación de mangle y reportar tala ilegal o daños al patrimonio ante la Alcaldía de Usulután, el MARN o el Ministerio de Cultura.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 5: Fuentes y Créditos -->
+    <section id="fuentes" aria-labelledby="titulo-fuentes">
+      <div class="section-header">
+        <span class="section-tag">Respaldo Documental</span>
+        <h2 id="titulo-fuentes">Fuentes Bibliográficas y Créditos de Imágenes</h2>
+      </div>
+      <div class="sources-box">
+        <h3>Referencias en formato APA</h3>
+        <ol class="sources-list">
+          <li>
+            Asamblea Legislativa de la República de El Salvador. (2005). <em>Ley de Áreas Naturales Protegidas</em> (Decreto Legislativo N.° 579). Diario Oficial.
+          </li>
+          <li>
+            Ministerio de Cultura de El Salvador. (2022). <em>Sistema de Información Cultural: Manifestaciones festivas y casas de la cultura de Usulután</em>. Gobierno de El Salvador. https://www.cultura.gob.sv
+          </li>
+          <li>
+            Ministerio de Medio Ambiente y Recursos Naturales. (2005). <em>Ficha Informativa de los Humedales de Ramsar (FIR): Complejo Bahía de Jiquilisco</em>. Gobierno de El Salvador. https://rsis.ramsar.org/ris/1570
+          </li>
+        </ol>
+
+        <h3>Autoría y licencias de material visual</h3>
+        <ul class="sources-list">
+          <li>
+            <strong>Imagen Ficha PAT-USU-001 (Complejo Bahía de Jiquilisco):</strong> Fotografía de manglares en la Bahía de Jiquilisco, publicada en Wikimedia Commons bajo licencia Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0).
+          </li>
+          <li>
+            <strong>Imagen Ficha PAT-USU-002 (Carnaval de Usulután):</strong> Fotografía del entorno urbano e Iglesia Santa Catalina de Alejandría en Usulután, publicada en Wikimedia Commons bajo licencia Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0).
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Catálogo del Patrimonio Natural y Cultural – Municipio de Usulután, El Salvador</strong></p>
+    <p>Proyecto académico · Inventario, Ficha Técnica y Divulgación Patrimonial · 2026</p>
+  </footer>
+
+  <script>
+    function filtrarFichas(categoria, botonActivo) {
+      const fichas = document.querySelectorAll('.ficha-card');
+      const botones = document.querySelectorAll('.filter-btn');
+
+      botones.forEach(btn => btn.classList.remove('active'));
+      botonActivo.classList.add('active');
+
+      fichas.forEach(ficha => {
+        if (categoria === 'todos' || ficha.dataset.categoria === categoria) {
+          ficha.style.display = 'block';
+        } else {
+          ficha.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
